@@ -26,11 +26,9 @@ jobs:
       - name: Install dependencies & initialize Android
         run: |
           npm install
-          if [ ! -d "android" ]; then
-            npx cap add android
-          else
-            npx cap sync android
-          fi
+          rm -rf android
+          npx cap add android
+          npx cap sync android
 
       - name: Build Debug APK
         run: |
