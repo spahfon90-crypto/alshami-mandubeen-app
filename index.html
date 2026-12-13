@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الشامي | إدارة المندوبين والأطباء والصيدليات</title>
+  <style>
+    :root {
+      --brown-dark: #3e2723;
+      --brown-main: #5d4037;
+      --brown-light: #efebe9;
+      --green-dark: #1b4332;
+      --green-main: #2d6a4f;
+      --green-light: #d8f3dc;
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #dcd6ce;
+      --danger: #b91c1c;
+      --warning: #b45309;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--brown-dark), var(--green-dark));
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .back-btn-ui {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--green-main);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-box.brown {
+      border-right-color: var(--brown-main);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--brown-dark);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--brown-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #fff;
+    }
+
+    .btn-brown {
+      background: var(--brown-main);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brown-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--brown-light);
+      color: var(--brown-dark);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-active {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .badge-inactive {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .badge-type {
+      background: var(--brown-light);
+      color: var(--brown-dark);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 25;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--green-dark);
+      background: #f0fdf4;
+      font-weight: 800;
+    }
+
+    /* Exit confirmation sheet/modal */
+    .exit-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .exit-backdrop.show {
+      display: flex;
+    }
+
+    .exit-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 360px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      border-top: 6px solid var(--brown-main);
+    }
+
+    .exit-box h3 {
+      margin: 0 0 8px;
+      color: var(--brown-dark);
+      font-size: 17px;
+    }
+
+    .exit-box p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .exit-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--brown-dark);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 90;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- أيقونة مناديب ومبيعات طبية -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="9" cy="7" r="3" fill="#d8f3dc"/>
+            <path d="M4 18c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#d8f3dc" stroke-width="2" stroke-linecap="round"/>
+            <rect x="14" y="11" width="7" height="6" rx="1.5" fill="#f5deb3"/>
+            <path d="M16 11V9.5a1.5 1.5 0 0 1 3 0V11" stroke="#f5deb3" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="headerTitle">الرئيسية</h1>
+          <p id="headerSub">الشامي | متابعة المندوبين والأطباء والصيدليات</p>
+        </div>
+      </div>
+      <button type="button" class="back-btn-ui" id="btnStepBack" onclick="handleSmartBack()">رجوع خطوة</button>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="container">
+    <!-- 1. الصفحة الرئيسية -->
+    <section id="page-home" class="page active">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">إجمالي المبيعات</div>
+          <div class="stat-val" id="statSales">0</div>
+        </div>
+        <div class="stat-box brown">
+          <div class="stat-label">المندوبون النشطون</div>
+          <div class="stat-val" id="statActiveReps">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">الأطباء المسجلون</div>
+          <div class="stat-val" id="statDoctors">0</div>
+        </div>
+        <div class="stat-box brown">
+          <div class="stat-label">المقترحات المسجلة</div>
+          <div class="stat-val" id="statSuggestions">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>حالة نشاط المندوبين (نشط / غير نشط)</span>
+          <small style="color: var(--muted);">النشط: لديه عمليات أو زيارات مسجلة</small>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المندوب</th>
+                <th>المنطقة</th>
+                <th>عدد العمليات</th>
+                <th>إجمالي المبيعات</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="homeRepsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>الأطباء الأكثر شراءً للمنتجات</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الترتيب</th>
+                <th>الطبيب / العيادة</th>
+                <th>التخصص</th>
+                <th>إجمالي المشتريات</th>
+                <th>أبرز مقترح علاجي</th>
+              </tr>
+            </thead>
+            <tbody id="homeTopDoctorsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ورقة الأطباء (مربوطة بالمندوبين والمبيعات والمقترحات) -->
+    <section id="page-doctors" class="page">
+      <div class="card">
+        <div class="card-title">إضافة / تحديث بيانات طبيب</div>
+        <form id="doctorForm" class="form-grid two-col">
+          <div>
+            <label for="docName">اسم الطبيب / العيادة</label>
+            <input type="text" id="docName" required placeholder="مثال: د. أحمد منصور" />
+          </div>
+          <div>
+            <label for="docSpecialty">التخصص</label>
+            <input type="text" id="docSpecialty" required placeholder="مثال: باطنية / أطفال / جلدية" />
+          </div>
+          <div>
+            <label for="docClinic">العيادة أو المركز</label>
+            <input type="text" id="docClinic" placeholder="مثال: مجمع الشفاء الطبي" />
+          </div>
+          <div>
+            <label for="docRep">المندوب المسؤول</label>
+            <select id="docRep"></select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="docSuggestion">مقترحات الطبيب للعلاجات والمنتجات داخل المخزن</label>
+            <textarea id="docSuggestion" placeholder="مثال: يفضل توفر شراب بتركيز معين أو عبوة أصغر أو صنف بديل..."></textarea>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 8px;">
+            <button type="submit" class="btn btn-primary">حفظ بيانات الطبيب</button>
+            <button type="button" class="btn btn-outline" onclick="exportDataJson()">تصدير نسخة احتياطية</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">سجل الأطباء ومشترياتهم ومقترحاتهم</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الطبيب</th>
+                <th>التخصص</th>
+                <th>المندوب</th>
+                <th>إجمالي الشراء</th>
+                <th>المقترحات</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="doctorsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. المندوبون -->
+    <section id="page-reps" class="page">
+      <div class="card">
+        <div class="card-title">إضافة مندوب جديد</div>
+        <form id="repForm" class="form-grid two-col">
+          <div>
+            <label for="repName">اسم المندوب</label>
+            <input type="text" id="repName" required placeholder="مثال: سالم العلي" />
+          </div>
+          <div>
+            <label for="repArea">منطقة العمل</label>
+            <input type="text" id="repArea" required placeholder="مثال: القطاع الشمالي" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-brown">إضافة المندوب</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">قائمة المندوبين ومتابعة النشاط</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المندوب</th>
+                <th>المنطقة</th>
+                <th>العمليات</th>
+                <th>المبيعات</th>
+                <th>الحالة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="repsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. المبيعات والزيارات (أطباء أو صيدليات عبر المندوب) -->
+    <section id="page-sales" class="page">
+      <div class="card">
+        <div class="card-title">تسجيل عملية بيع / زيارة عبر المندوب</div>
+        <form id="saleForm" class="form-grid two-col">
+          <div>
+            <label for="saleRep">المندوب</label>
+            <select id="saleRep" required></select>
+          </div>
+          <div>
+            <label for="saleClientType">نوع الجهة</label>
+            <select id="saleClientType" onchange="toggleClientSource()">
+              <option value="طبيب">طبيب</option>
+              <option value="صيدلية">صيدلية</option>
+            </select>
+          </div>
+          <div id="saleDoctorWrap">
+            <label for="saleDoctor">اختر الطبيب</label>
+            <select id="saleDoctor"></select>
+          </div>
+          <div id="salePharmacyWrap" style="display: none;">
+            <label for="salePharmacy">اسم الصيدلية</label>
+            <input type="text" id="salePharmacy" placeholder="مثال: صيدلية الحياة" />
+          </div>
+          <div>
+            <label for="saleProduct">المنتج / العلاج</label>
+            <input type="text" id="saleProduct" required placeholder="مثال: مضاد حيوي / فيتامينات" />
+          </div>
+          <div>
+            <label for="saleAmount">قيمة البيع</label>
+            <input type="number" id="saleAmount" min="0" step="0.01" required placeholder="0" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="saleNote">ملاحظة أو مقترح مسجل أثناء الزيارة</label>
+            <input type="text" id="saleNote" placeholder="اختياري: مقترح جديد يضاف تلقائياً للطبيب أو السجل" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">حفظ العملية</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">سجل العمليات والمبيعات</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المندوب</th>
+                <th>الجهة</th>
+                <th>الاسم</th>
+                <th>المنتج</th>
+                <th>القيمة</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. المقترحات -->
+    <section id="page-suggestions" class="page">
+      <div class="card">
+        <div class="card-title">مقترحات الأطباء والمناديب للعلاجات والمنتجات</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المصدر</th>
+                <th>المندوب المرتبط</th>
+                <th>المقترح / الملاحظة</th>
+              </tr>
+            </thead>
+            <tbody id="suggestionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-btn active" data-page="home" onclick="navigateTo('home')">
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="doctors" onclick="navigateTo('doctors')">
+      <span>الأطباء</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="reps" onclick="navigateTo('reps')">
+      <span>المندوبون</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="sales" onclick="navigateTo('sales')">
+      <span>المبيعات</span>
+    </button>
+    <button type="button" class="nav-btn" data-page="suggestions" onclick="navigateTo('suggestions')">
+      <span>المقترحات</span>
+    </button>
+  </nav>
+
+  <!-- نافذة تأكيد الخروج عند الوصول إلى نهاية سجل الرجوع خطوة خطوة -->
+  <div class="exit-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+    <div class="exit-box">
+      <h3 id="exitTitle">هل تريد الخروج من البرنامج؟</h3>
+      <p>لقد وصلت إلى بداية سجل التنقل داخل البرنامج.</p>
+      <div class="exit-actions">
+        <button type="button" class="btn btn-primary" id="btnConfirmExit" onclick="confirmExitApp()">موافق</button>
+        <button type="button" class="btn btn-outline" id="btnCancelExit" onclick="cancelExitApp()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "alshami_mandubeen_v1";
+
+    const defaultData = {
+      reps: [
+        { id: "rep-1", name: "سالم العلي", area: "الوسط" },
+        { id: "rep-2", name: "خالد الحربي", area: "الشمال" },
+        { id: "rep-3", name: "ماجد الزهراني", area: "الجنوب" }
+      ],
+      doctors: [
+        {
+          id: "doc-1",
+          name: "د. أحمد منصور",
+          specialty: "باطنية",
+          clinic: "عيادات النخبة",
+          repId: "rep-1",
+          suggestion: "توفير عبوات شهرية للمرضى المزمنين"
+        },
+        {
+          id: "doc-2",
+          name: "د. ليلى السعيد",
+          specialty: "أطفال",
+          clinic: "مجمع الأمل",
+          repId: "rep-2",
+          suggestion: "تحسين نكهة شراب خافض الحرارة للأطفال"
+        }
+      ],
+      sales: [
+        {
+          id: "sale-1",
+          repId: "rep-1",
+          clientType: "طبيب",
+          doctorId: "doc-1",
+          clientName: "د. أحمد منصور",
+          product: "علاج ضغط 10mg",
+          amount: 2400,
+          note: ""
+        },
+        {
+          id: "sale-2",
+          repId: "rep-2",
+          clientType: "صيدلية",
+          doctorId: "",
+          clientName: "صيدلية الشفاء",
+          product: "مضاد حيوي معلق",
+          amount: 1650,
+          note: "الطلب مرتفع خلال هذا الشهر"
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultData));
+          return structuredClone(defaultData);
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          reps: Array.isArray(parsed.reps) ? parsed.reps : [],
+          doctors: Array.isArray(parsed.doctors) ? parsed.doctors : [],
+          sales: Array.isArray(parsed.sales) ? parsed.sales : []
+        };
+      } catch (e) {
+        return structuredClone(defaultData);
+      }
+    }
+
+    let state = loadState();
+    let currentPage = "home";
+    let navStack = ["home"];
+    let isExitModalOpen = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    const pageMeta = {
+      home: { title: "الرئيسية", sub: "نشاط المندوبين والأطباء الأكثر شراءً والمقترحات" },
+      doctors: { title: "ورقة الأطباء", sub: "بيانات الأطباء ومشترياتهم ومقترحات العلاجات" },
+      reps: { title: "المندوبون", sub: "متابعة المندوب النشط وغير النشط" },
+      sales: { title: "المبيعات والزيارات", sub: "تعامل المندوب مع الأطباء والصيدليات" },
+      suggestions: { title: "المقترحات", sub: "آراء ومقترحات الأطباء داخل المخزن" }
+    };
+
+    function applyPageView(pageId) {
+      currentPage = pageId;
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === pageId);
+      });
+
+      const meta = pageMeta[pageId] || pageMeta.home;
+      document.getElementById("headerTitle").textContent = meta.title;
+      document.getElementById("headerSub").textContent = meta.sub;
+    }
+
+    function navigateTo(pageId, pushHistory = true) {
+      if (isExitModalOpen) closeExitModal(false);
+      if (pageId === currentPage) return;
+
+      if (pushHistory) {
+        navStack.push(pageId);
+        try {
+          history.pushState({ page: pageId, stackLen: navStack.length }, "", "#page-" + pageId);
+        } catch (_) {}
+      }
+      applyPageView(pageId);
+    }
+
+    function openExitModal() {
+      isExitModalOpen = true;
+      document.getElementById("exitModal").classList.add("show");
+    }
+
+    function closeExitModal(restoreSentinel = true) {
+      isExitModalOpen = false;
+      document.getElementById("exitModal").classList.remove("show");
+      if (restoreSentinel) {
+        try {
+          history.pushState({ sentinel: true, page: currentPage }, "", "#app");
+        } catch (_) {}
+      }
+    }
+
+    function cancelExitApp() {
+      closeExitModal(true);
+      showToast("تم إلغاء الخروج");
+    }
+
+    function confirmExitApp() {
+      isExitModalOpen = false;
+      document.getElementById("exitModal").classList.remove("show");
+      // محاولة إغلاق التطبيق في بيئة Capacitor / WebView / المتصفح
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.exitApp();
+        return;
+      }
+      try {
+        navigator.app && navigator.app.exitApp && navigator.app.exitApp();
+      } catch (_) {}
+      try {
+        window.close();
+      } catch (_) {}
+      showToast("يمكنك إغلاق نافذة التطبيق الآن");
+    }
+
+    function handleSmartBack() {
+      if (isExitModalOpen) {
+        cancelExitApp();
+        return;
+      }
+      if (navStack.length > 1) {
+        navStack.pop();
+        const prevPage = navStack[navStack.length - 1] || "home";
+        applyPageView(prevPage);
+      } else {
+        openExitModal();
+      }
+    }
+
+    // تهيئة سجل المتصفح وزر الرجوع في الجوال (Android / Capacitor / Browser)
+    (function initBackNavigation() {
+      try {
+        history.replaceState({ sentinel: true, page: "home" }, "", "#home");
+      } catch (_) {}
+
+      window.addEventListener("popstate", function () {
+        if (isExitModalOpen) {
+          closeExitModal(true);
+          return;
+        }
+        if (navStack.length > 1) {
+          navStack.pop();
+          const prevPage = navStack[navStack.length - 1] || "home";
+          applyPageView(prevPage);
+          try {
+            history.pushState({ page: prevPage, stackLen: navStack.length }, "", "#page-" + prevPage);
+          } catch (_) {}
+        } else {
+          openExitModal();
+        }
+      });
+
+      document.addEventListener("backbutton", function (e) {
+        e.preventDefault();
+        handleSmartBack();
+      }, false);
+    })();
+
+    function getRepName(repId) {
+      const r = state.reps.find(item => item.id === repId);
+      return r ? r.name : "غير محدد";
+    }
+
+    function getDoctorSalesTotal(doctorId) {
+      return state.sales
+        .filter(s => s.clientType === "طبيب" && s.doctorId === doctorId)
+        .reduce((sum, s) => sum + Number(s.amount || 0), 0);
+    }
+
+    function getRepStats(repId) {
+      const repSales = state.sales.filter(s => s.repId === repId);
+      const totalAmount = repSales.reduce((sum, s) => sum + Number(s.amount || 0), 0);
+      const docCount = state.doctors.filter(d => d.repId === repId).length;
+      const count = repSales.length;
+      const isActive = (count > 0 || docCount > 0);
+      return { count, totalAmount, isActive };
+    }
+
+    function toggleClientSource() {
+      const type = document.getElementById("saleClientType").value;
+      document.getElementById("saleDoctorWrap").style.display = type === "طبيب" ? "block" : "none";
+      document.getElementById("salePharmacyWrap").style.display = type === "صيدلية" ? "block" : "none";
+    }
+
+    function populateSelects() {
+      const repOptions = state.reps
+        .map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} (${escapeHtml(r.area)})</option>`)
+        .join("");
+      document.getElementById("docRep").innerHTML = repOptions || `<option value="">أضف مندوباً أولاً</option>`;
+      document.getElementById("saleRep").innerHTML = repOptions || `<option value="">أضف مندوباً أولاً</option>`;
+
+      const docOptions = state.doctors
+        .map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)} - ${escapeHtml(d.specialty)}</option>`)
+        .join("");
+      document.getElementById("saleDoctor").innerHTML = docOptions || `<option value="">لا يوجد طبيب مسجل</option>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      populateSelects();
+
+      const totalSales = state.sales.reduce((sum, s) => sum + Number(s.amount || 0), 0);
+      const activeRepsCount = state.reps.filter(r => getRepStats(r.id).isActive).length;
+      const suggestionsList = [];
+
+      state.doctors.forEach(d => {
+        if (d.suggestion && d.suggestion.trim()) {
+          suggestionsList.push({
+            source: `${d.name} (${d.specialty})`,
+            repName: getRepName(d.repId),
+            text: d.suggestion.trim()
+          });
+        }
+      });
+
+      state.sales.forEach(s => {
+        if (s.note && s.note.trim()) {
+          suggestionsList.push({
+            source: `${s.clientType}: ${s.clientName}`,
+            repName: getRepName(s.repId),
+            text: s.note.trim()
+          });
+        }
+      });
+
+      document.getElementById("statSales").textContent = totalSales.toLocaleString("ar-SA");
+      document.getElementById("statActiveReps").textContent = activeRepsCount;
+      document.getElementById("statDoctors").textContent = state.doctors.length;
+      document.getElementById("statSuggestions").textContent = suggestionsList.length;
+
+      // جدول حالة المندوبين في الرئيسية
+      document.getElementById("homeRepsBody").innerHTML = state.reps.map(r => {
+        const st = getRepStats(r.id);
+        return `
+          <tr>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.area)}</td>
+            <td>${st.count}</td>
+            <td>${st.totalAmount.toLocaleString("ar-SA")}</td>
+            <td>
+              <span class="badge ${st.isActive ? "badge-active" : "badge-inactive"}">
+                ${st.isActive ? "نشط" : "غير نشط"}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="5">لا يوجد مندوبون</td></tr>`;
+
+      // الأطباء الأكثر شراءً
+      const rankedDoctors = [...state.doctors]
+        .map(d => ({ ...d, totalBuy: getDoctorSalesTotal(d.id) }))
+        .sort((a, b) => b.totalBuy - a.totalBuy);
+
+      document.getElementById("homeTopDoctorsBody").innerHTML = rankedDoctors.map((d, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(d.name)}</td>
+          <td>${escapeHtml(d.specialty)}</td>
+          <td>${d.totalBuy.toLocaleString("ar-SA")}</td>
+          <td>${escapeHtml(d.suggestion || "—")}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">لا يوجد أطباء مسجلون</td></tr>`;
+
+      // جدول صفحة الأطباء
+      document.getElementById("doctorsTableBody").innerHTML = rankedDoctors.map(d => `
+        <tr>
+          <td>
+            <strong>${escapeHtml(d.name)}</strong><br/>
+            <small style="color:var(--muted)">${escapeHtml(d.clinic || "")}</small>
+          </td>
+          <td>${escapeHtml(d.specialty)}</td>
+          <td>${escapeHtml(getRepName(d.repId))}</td>
+          <td>${d.totalBuy.toLocaleString("ar-SA")}</td>
+          <td>${escapeHtml(d.suggestion || "—")}</td>
+          <td><button type="button" class="btn btn-danger" onclick="deleteDoctor('${d.id}')">حذف</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">لا توجد بيانات أطباء</td></tr>`;
+
+      // جدول صفحة المندوبين
+      document.getElementById("repsTableBody").innerHTML = state.reps.map(r => {
+        const st = getRepStats(r.id);
+        return `
+          <tr>
+            <td>${escapeHtml(r.name)}</td>
+            <td>${escapeHtml(r.area)}</td>
+            <td>${st.count}</td>
+            <td>${st.totalAmount.toLocaleString("ar-SA")}</td>
+            <td>
+              <span class="badge ${st.isActive ? "badge-active" : "badge-inactive"}">
+                ${st.isActive ? "نشط" : "غير نشط"}
+              </span>
+            </td>
+            <td><button type="button" class="btn btn-danger" onclick="deleteRep('${r.id}')">حذف</button></td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="6">لا يوجد مندوبون</td></tr>`;
+
+      // جدول المبيعات
+      document.getElementById("salesTableBody").innerHTML = state.sales.map(s => `
+        <tr>
+          <td>${escapeHtml(getRepName(s.repId))}</td>
+          <td><span class="badge badge-type">${escapeHtml(s.clientType)}</span></td>
+          <td>${escapeHtml(s.clientName)}</td>
+          <td>${escapeHtml(s.product)}</td>
+          <td>${Number(s.amount || 0).toLocaleString("ar-SA")}</td>
+          <td><button type="button" class="btn btn-danger" onclick="deleteSale('${s.id}')">حذف</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">لا توجد عمليات مسجلة</td></tr>`;
+
+      // جدول المقترحات
+      document.getElementById("suggestionsTableBody").innerHTML = suggestionsList.map(item => `
+        <tr>
+          <td>${escapeHtml(item.source)}</td>
+          <td>${escapeHtml(item.repName)}</td>
+          <td>${escapeHtml(item.text)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="3">لا توجد مقترحات مسجلة حالياً</td></tr>`;
+    }
+
+    document.getElementById("doctorForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("docName").value.trim();
+      const specialty = document.getElementById("docSpecialty").value.trim();
+      const clinic = document.getElementById("docClinic").value.trim();
+      const repId = document.getElementById("docRep").value;
+      const suggestion = document.getElementById("docSuggestion").value.trim();
+      if (!name || !specialty) return;
+
+      const existing = state.doctors.find(d => d.name === name);
+      if (existing) {
+        existing.specialty = specialty;
+        existing.clinic = clinic;
+        existing.repId = repId || existing.repId;
+        if (suggestion) existing.suggestion = suggestion;
+        showToast("تم تحديث بيانات الطبيب");
+      } else {
+        state.doctors.push({
+          id: "doc-" + Date.now(),
+          name,
+          specialty,
+          clinic,
+          repId,
+          suggestion
+        });
+        showToast("تمت إضافة الطبيب");
+      }
+      this.reset();
+      saveState();
+    });
+
+    document.getElementById("repForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("repName").value.trim();
+      const area = document.getElementById("repArea").value.trim();
+      if (!name || !area) return;
+
+      state.reps.push({
+        id: "rep-" + Date.now(),
+        name,
+        area
+      });
+      this.reset();
+      saveState();
+      showToast("تمت إضافة المندوب");
+    });
+
+    document.getElementById("saleForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const repId = document.getElementById("saleRep").value;
+      const clientType = document.getElementById("saleClientType").value;
+      const product = document.getElementById("saleProduct").value.trim();
+      const amount = Number(document.getElementById("saleAmount").value || 0);
+      const note = document.getElementById("saleNote").value.trim();
+
+      let doctorId = "";
+      let clientName = "";
+
+      if (clientType === "طبيب") {
+        doctorId = document.getElementById("saleDoctor").value;
+        const doc = state.doctors.find(d => d.id === doctorId);
+        if (!doc) {
+          showToast("اختر طبيباً أولاً من ورقة الأطباء");
+          return;
+        }
+        clientName = doc.name;
+        if (note && !doc.suggestion) {
+          doc.suggestion = note;
+        }
+      } else {
+        clientName = document.getElementById("salePharmacy").value.trim();
+        if (!clientName) {
+          showToast("أدخل اسم الصيدلية");
+          return;
+        }
+      }
+
+      if (!repId || !product) return;
+
+      state.sales.unshift({
+        id: "sale-" + Date.now(),
+        repId,
+        clientType,
+        doctorId,
+        clientName,
+        product,
+        amount,
+        note
+      });
+
+      this.reset();
+      toggleClientSource();
+      saveState();
+      showToast("تم حفظ العملية");
+    });
+
+    function deleteDoctor(id) {
+      state.doctors = state.doctors.filter(d => d.id !== id);
+      saveState();
+      showToast("تم حذف الطبيب");
+    }
+
+    function deleteRep(id) {
+      state.reps = state.reps.filter(r => r.id !== id);
+      saveState();
+      showToast("تم حذف المندوب");
+    }
+
+    function deleteSale(id) {
+      state.sales = state.sales.filter(s => s.id !== id);
+      saveState();
+      showToast("تم حذف العملية");
+    }
+
+    function exportDataJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "alshami-mandubeen-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير النسخة الاحتياطية");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
