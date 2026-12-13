@@ -314,7 +314,6 @@
       font-weight: 800;
     }
 
-    /* Exit confirmation sheet/modal */
     .exit-backdrop {
       display: none;
       position: fixed;
@@ -383,7 +382,6 @@
     <div class="header-top">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <!-- أيقونة مناديب ومبيعات طبية -->
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
             <circle cx="9" cy="7" r="3" fill="#d8f3dc"/>
             <path d="M4 18c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#d8f3dc" stroke-width="2" stroke-linecap="round"/>
@@ -403,7 +401,6 @@
   <div class="toast" id="toast"></div>
 
   <main class="container">
-    <!-- 1. الصفحة الرئيسية -->
     <section id="page-home" class="page active">
       <div class="stats-grid">
         <div class="stat-box">
@@ -466,7 +463,6 @@
       </div>
     </section>
 
-    <!-- 2. ورقة الأطباء (مربوطة بالمندوبين والمبيعات والمقترحات) -->
     <section id="page-doctors" class="page">
       <div class="card">
         <div class="card-title">إضافة / تحديث بيانات طبيب</div>
@@ -518,7 +514,6 @@
       </div>
     </section>
 
-    <!-- 3. المندوبون -->
     <section id="page-reps" class="page">
       <div class="card">
         <div class="card-title">إضافة مندوب جديد</div>
@@ -557,7 +552,6 @@
       </div>
     </section>
 
-    <!-- 4. المبيعات والزيارات (أطباء أو صيدليات عبر المندوب) -->
     <section id="page-sales" class="page">
       <div class="card">
         <div class="card-title">تسجيل عملية بيع / زيارة عبر المندوب</div>
@@ -619,7 +613,6 @@
       </div>
     </section>
 
-    <!-- 5. المقترحات -->
     <section id="page-suggestions" class="page">
       <div class="card">
         <div class="card-title">مقترحات الأطباء والمناديب للعلاجات والمنتجات</div>
@@ -639,7 +632,6 @@
     </section>
   </main>
 
-  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <button type="button" class="nav-btn active" data-page="home" onclick="navigateTo('home')">
       <span>الرئيسية</span>
@@ -658,7 +650,6 @@
     </button>
   </nav>
 
-  <!-- نافذة تأكيد الخروج عند الوصول إلى نهاية سجل الرجوع خطوة خطوة -->
   <div class="exit-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
     <div class="exit-box">
       <h3 id="exitTitle">هل تريد الخروج من البرنامج؟</h3>
@@ -815,7 +806,6 @@
     function confirmExitApp() {
       isExitModalOpen = false;
       document.getElementById("exitModal").classList.remove("show");
-      // محاولة إغلاق التطبيق في بيئة Capacitor / WebView / المتصفح
       if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
         window.Capacitor.Plugins.App.exitApp();
         return;
@@ -843,7 +833,6 @@
       }
     }
 
-    // تهيئة سجل المتصفح وزر الرجوع في الجوال (Android / Capacitor / Browser)
     (function initBackNavigation() {
       try {
         history.replaceState({ sentinel: true, page: "home" }, "", "#home");
@@ -951,7 +940,6 @@
       document.getElementById("statDoctors").textContent = state.doctors.length;
       document.getElementById("statSuggestions").textContent = suggestionsList.length;
 
-      // جدول حالة المندوبين في الرئيسية
       document.getElementById("homeRepsBody").innerHTML = state.reps.map(r => {
         const st = getRepStats(r.id);
         return `
@@ -969,7 +957,6 @@
         `;
       }).join("") || `<tr><td colspan="5">لا يوجد مندوبون</td></tr>`;
 
-      // الأطباء الأكثر شراءً
       const rankedDoctors = [...state.doctors]
         .map(d => ({ ...d, totalBuy: getDoctorSalesTotal(d.id) }))
         .sort((a, b) => b.totalBuy - a.totalBuy);
@@ -984,7 +971,6 @@
         </tr>
       `).join("") || `<tr><td colspan="5">لا يوجد أطباء مسجلون</td></tr>`;
 
-      // جدول صفحة الأطباء
       document.getElementById("doctorsTableBody").innerHTML = rankedDoctors.map(d => `
         <tr>
           <td>
@@ -999,7 +985,6 @@
         </tr>
       `).join("") || `<tr><td colspan="6">لا توجد بيانات أطباء</td></tr>`;
 
-      // جدول صفحة المندوبين
       document.getElementById("repsTableBody").innerHTML = state.reps.map(r => {
         const st = getRepStats(r.id);
         return `
@@ -1018,7 +1003,6 @@
         `;
       }).join("") || `<tr><td colspan="6">لا يوجد مندوبون</td></tr>`;
 
-      // جدول المبيعات
       document.getElementById("salesTableBody").innerHTML = state.sales.map(s => `
         <tr>
           <td>${escapeHtml(getRepName(s.repId))}</td>
@@ -1030,7 +1014,6 @@
         </tr>
       `).join("") || `<tr><td colspan="6">لا توجد عمليات مسجلة</td></tr>`;
 
-      // جدول المقترحات
       document.getElementById("suggestionsTableBody").innerHTML = suggestionsList.map(item => `
         <tr>
           <td>${escapeHtml(item.source)}</td>
