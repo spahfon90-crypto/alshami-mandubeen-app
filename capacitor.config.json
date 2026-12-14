@@ -1,6 +1,6 @@
 {
   "appId": "com.alshami.mandubeen",
-  "appName": "الشامي للمندوبين والأطباء",
+  "appName": "الشامي للمندوبين",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
